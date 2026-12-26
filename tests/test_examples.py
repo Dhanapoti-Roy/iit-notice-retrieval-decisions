@@ -27,3 +27,8 @@ def test_bangla_slice_does_not_get_worse(retriever):
     MIN = 0.90
     bangla = [q for q in load_queries("visible.jsonl") if q["slice"] == "bangla"]
     assert evaluate(retriever, bangla, k=10).recall >= MIN
+
+
+def test_banglish_scholarship_date_is_found(retriever):
+    top10 = [h["doc_id"] for h in retriever.search("scholarship er last date kobe", user_role="student", k=10)]
+    assert "IIT-2026-131" in top10
